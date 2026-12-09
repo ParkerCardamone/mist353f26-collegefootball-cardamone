@@ -34,9 +34,10 @@ create table Conference(
     ConferenceId int identity(1,1) not null,
     ConferenceName char(50) not null,
     CONSTRAINT UQ_ConferenceName unique (ConferenceName),
-    constraint PK_Conference primary key (ConferenceId),
-)
+    constraint PK_Conference primary key (ConferenceId)
+);
 go
+
 create table Team(
     TeamId int identity(1,1) not null,
     TeamName char(50) not null,
@@ -44,10 +45,10 @@ create table Team(
     UniversityName varchar(50) not null,
     CurrentTeamRecord varchar(10) null,
     foreign key (ConferenceId) references Conference(ConferenceId),
-    CONSTRAINT UQ_TeamName unique (TeamName),
-    constraint PK_Team primary key (TeamId),
+    constraint PK_Team primary key (TeamId)
 );
 go
+
 create table Stadium(
     StadiumId int identity(1,1) not null,
     StadiumName char(50) not null,
@@ -56,7 +57,6 @@ create table Stadium(
     StadiumGrassType char(20) not null,
     TeamId int not null,
     foreign key (TeamId) references Team(TeamId),
-    CONSTRAINT UQ_StadiumName unique (StadiumName),
     constraint PK_Stadium primary key (StadiumId),
     constraint CK_TypeOfGrass check (StadiumGrassType in ('Artificial Turf', 'Grass'))
 );
@@ -69,33 +69,34 @@ create table Game(
     AwayScore int null,
     HomeTeamId int not null,
     AwayTeamId int not null,
+    WinnerTeamId int null,
     StadiumId int null,
     foreign key (HomeTeamId) references Team(TeamId),
     foreign key (AwayTeamId) references Team(TeamId),
+    foreign key (WinnerTeamId) references Team(TeamId),
     foreign key (StadiumId) references Stadium(StadiumId),
-    CONSTRAINT FK_GameHomeTeam foreign key (HomeTeamId) references Team(TeamId),
-    CONSTRAINT FK_GameAwayTeam foreign key (AwayTeamId) references Team(TeamId),
     constraint UQ_GameDateTime unique (HomeTeamId, GameDate, GameTime),
-    constraint PK_Game primary key (GameId),
+    constraint PK_Game primary key (GameId)
 );
 go
 create table Roster(
     RosterId int identity(1,1) not null,
     TeamId int not null,
     RosterYear int not null,
-    RosterWins int not null,
-    RosterLosses int not null,
-    RosterTies int not null,
+    SeasonWins int not null,
+    SeasonLosses int not null,
+    SeasonTies int not null,
     foreign key (TeamId) references Team(TeamId),
     constraint PK_Roster primary key (RosterId),
+    constraint UQ_RosterTeamYear unique (TeamId, RosterYear)
 );
 go
 create table Player(
     PlayerId int identity(1,1) not null,
     PlayerName char(50) not null,
-    PlayerDOB date not null,
+    PlayerDOB date null,
     constraint PK_Player primary key (PlayerId),
-    constraint UQ_PlayerName unique (PlayerName, PlayerDOB),
+    constraint UQ_PlayerName unique (PlayerName, PlayerDOB)
 );
 go
 create table Position(
@@ -104,7 +105,9 @@ create table Position(
     constraint PK_Position primary key (PositionId),
     constraint UQ_PositionName unique (PositionName),
     constraint CK_PositionName check (PositionName in ('QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'CB', 'S', 'K', 'P', 'R'))
-)
+);
+go
+
 create table PlayerStats(
     PlayerStatsId int identity(1,1) not null,
     PlayerId int not null,
@@ -123,7 +126,7 @@ create table QBStats(
     PassingTouchdowns int not null,
     Interceptions int not null,
     constraint PK_QBStats primary key (QBStatsId),
-    constraint FK_QBStats_PlayerStats foreign key (QBStatsId) references PlayerStats(PlayerStatsId),
+    constraint FK_QBStats_PlayerStats foreign key (QBStatsId) references PlayerStats(PlayerStatsId)
 );
 go
 create table RBStats(
@@ -134,7 +137,7 @@ create table RBStats(
     LongestRush int not null,
     Fumbles int not null,
     constraint PK_RBStats primary key (RBStatsId),
-    constraint FK_RBStats_PlayerStats foreign key (RBStatsId) references PlayerStats(PlayerStatsId),
+    constraint FK_RBStats_PlayerStats foreign key (RBStatsId) references PlayerStats(PlayerStatsId)
 );
 go
 create table DefenderStats(
@@ -145,7 +148,7 @@ create table DefenderStats(
     ForcedFumbles int not null,
     DefensiveTouchdowns int not null,
     constraint PK_DefenderStats primary key (DefenderStatsId),
-    constraint FK_DefenderStats_PlayerStats foreign key (DefenderStatsId) references PlayerStats(PlayerStatsId),
+    constraint FK_DefenderStats_PlayerStats foreign key (DefenderStatsId) references PlayerStats(PlayerStatsId)
 );
 GO
 create table KickerStats(
@@ -156,7 +159,7 @@ create table KickerStats(
     ExtraPointsAttempted int not null,
     LongestFieldGoal int not null,
     constraint PK_KickerStats primary key (KickerStatsId),
-    constraint FK_KickerStats_PlayerStats foreign key (KickerStatsId) references PlayerStats(PlayerStatsId),
+    constraint FK_KickerStats_PlayerStats foreign key (KickerStatsId) references PlayerStats(PlayerStatsId)
 );
 GO
 create table PunterStats(
@@ -165,7 +168,7 @@ create table PunterStats(
     PuntYards int not null,
     LongestPunt int not null,
     constraint PK_PunterStats primary key (PunterStatsId),
-    constraint FK_PunterStats_PlayerStats foreign key (PunterStatsId) references PlayerStats(PlayerStatsId),
+    constraint FK_PunterStats_PlayerStats foreign key (PunterStatsId) references PlayerStats(PlayerStatsId)
 );
 GO
 create table ReturnerStats(
@@ -179,7 +182,7 @@ create table ReturnerStats(
     PuntReturnTouchdowns int not null,
     PuntReturnLong int not null,
     constraint PK_ReturnerStats primary key (ReturnerStatsId),
-    constraint FK_ReturnerStats_PlayerStats foreign key (ReturnerStatsId) references PlayerStats(PlayerStatsId),
+    constraint FK_ReturnerStats_PlayerStats foreign key (ReturnerStatsId) references PlayerStats(PlayerStatsId)
 );
 go
 create table AppUser(
@@ -190,7 +193,7 @@ create table AppUser(
     UserEmail varchar(50) not null,
     UserRole char(50) not null,
     CONSTRAINT UQ_UserEmail unique (UserEmail),
-    constraint PK_AppUser primary key (UserId),
+    constraint PK_AppUser primary key (UserId)
 );
 go
 create table WeeklyPredictionResults(
@@ -202,7 +205,7 @@ create table WeeklyPredictionResults(
     TotalDifferenceFromPredictedMargins int not null,
     foreign key (TeamId) references Team(TeamId),
     foreign key (UserId) references AppUser(UserId),
-    constraint PK_WeeklyPredictionResults primary key (WeeklyPredictionResultsId),
+    constraint PK_WeeklyPredictionResults primary key (WeeklyPredictionResultsId)
 );
 go 
 create table GamePrediction(
@@ -213,13 +216,13 @@ create table GamePrediction(
     PredictedMargin int not null,
     foreign key (UserId) references AppUser(UserId),
     foreign key (GameId) references Game(GameId),
-    constraint PK_GamePrediction primary key (GamePredictionId),
+    constraint PK_GamePrediction primary key (GamePredictionId)
 );
 GO
 create table Coach(
     CoachId int identity(1,1) not null,
-    CoachName char(50) not null,    
-    constraint PK_Coach primary key (CoachId),
+    CoachName char(50) not null,
+    constraint PK_Coach primary key (CoachId)
 );
 GO
 create table TeamCoach(
@@ -229,7 +232,7 @@ create table TeamCoach(
     CoachRole char(50) not null,
     foreign key (TeamId) references Team(TeamId),
     foreign key (CoachId) references Coach(CoachId),
-    constraint PK_TeamCoach primary key (TeamCoachId),
+    constraint PK_TeamCoach primary key (TeamCoachId)
 );
 go 
 create table PlayerPosition(
@@ -238,7 +241,7 @@ create table PlayerPosition(
     PositionId int not null,
     foreign key (PlayerId) references Player(PlayerId),
     foreign key (PositionId) references Position(PositionId),
-    constraint PK_PlayerPosition primary key (PlayerPositionId),
+    constraint PK_PlayerPosition primary key (PlayerPositionId)
 );
 go
 create table AppUserTeam(
@@ -247,6 +250,5 @@ create table AppUserTeam(
     TeamId int not null,
     foreign key (UserId) references AppUser(UserId),
     foreign key (TeamId) references Team(TeamId),
-    constraint PK_AppUserTeam primary key (AppUserTeamId),
+    constraint PK_AppUserTeam primary key (AppUserTeamId)
 );
-
