@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f32">
+  <title>Fieldhouse · College football</title>
+  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#teams" aria-label="Fieldhouse home"><span class="brand-mark" aria-hidden="true">F<span>↗</span></span><span>FIELDHOUSE<small>COLLEGE FOOTBALL</small></span></a>
+    <div class="nav-caption">YOUR GAME DAY STARTS HERE</div>
+    <nav aria-label="Main navigation">
+      <a href="#teams" data-page="teams"><span data-icon="grid"></span>Explore teams</a>
+      <a href="#games" data-page="games"><span data-icon="ball"></span>This week’s picks</a>
+      <a href="#favorites" data-page="favorites"><span data-icon="star"></span>My teams</a>
+      <a href="#leaderboard" data-page="leaderboard"><span data-icon="trophy"></span>Leaderboard</a>
+    </nav>
+    <div class="sidebar-note"><span class="small-ball" aria-hidden="true">✳</span><strong>A little rivalry.<br>A lot of football.</strong><p>Find your team. Make your picks. Enjoy the game.</p></div>
+    <div class="sidebar-bottom"><span class="status-dot"></span>Your college football companion</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="eyebrow">WELCOME TO THE CLUB</span><p>Good games. Great Saturdays.</p></div><div id="account-controls"><button class="button outline" data-action="signin">Sign in <span aria-hidden="true">↗</span></button></div></header>
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><span class="hero-kicker"><span class="status-dot"></span>FOR THE LOVE OF THE GAME</span><h1 id="hero-title">Your teams.<br>Your picks. <em>Your turf.</em></h1><p>Get closer to college football. Follow your favorites, explore the matchups, and put your game-day instincts to the test.</p><a class="button lime" href="#games">Make your picks <span aria-hidden="true">↗</span></a></div><div class="field-art" aria-hidden="true"><div class="field-lines"></div><div class="field-center">F</div><span class="field-label">SATURDAYS BELONG HERE.</span><div class="football">╋╋╋</div></div></section>
+      <div class="stats" aria-label="Your football at a glance"><div><span class="stat-icon" data-icon="ball"></span><div><strong id="team-count">—</strong><span>Teams to discover</span></div></div><div><span class="stat-icon" data-icon="grid"></span><div><strong id="conference-count">—</strong><span>Conferences represented</span></div></div><div><span class="stat-icon" data-icon="star"></span><div><strong id="favorite-count">—</strong><span>Your favorite teams</span></div></div></div>
+      <section class="content-section" aria-labelledby="page-title"><div class="section-heading"><div><span class="eyebrow" id="page-kicker">FIND YOUR SIDE</span><h2 id="page-title">Explore teams</h2><p id="page-description">Big traditions. New favorites. Find the team you’re here for.</p></div><span class="section-tag">COLLEGE FOOTBALL</span></div><div id="page-content" aria-live="polite"></div></section>
+      <footer><span class="footer-brand">FIELDHOUSE<span> / </span>Made for game day.</span><span>Every team has a story. Find yours.</span></footer>
+    </main>
+  </div>
+  <dialog id="account-dialog" aria-labelledby="account-title"><div class="dialog-header"><span class="eyebrow">WELCOME TO FIELDHOUSE</span><button class="icon-button" data-action="close-account" aria-label="Close account window">×</button></div><h2 id="account-title">Back for game day?</h2><p id="account-description">Sign in to follow teams and save your picks.</p><form id="account-form"><div id="name-fields" class="form-row" hidden><label>First name<input name="first_name" autocomplete="given-name" maxlength="50"></label><label>Last name<input name="last_name" autocomplete="family-name" maxlength="50"></label></div><label>Email address<input name="app_user_email" type="email" autocomplete="email" required maxlength="50" placeholder="you@example.com"></label><label>Password<input name="app_user_password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password"></label><p id="account-error" class="form-error" role="alert"></p><button class="button primary full-width" type="submit" id="account-submit">Sign in</button></form><p class="account-switch"><span id="account-switch-label">New around here?</span> <button class="text-button" data-action="switch-account" id="account-switch">Create an account</button></p></dialog>
+  <dialog id="team-dialog" class="team-dialog" aria-labelledby="team-title"><div class="dialog-header"><span id="team-conference" class="eyebrow"></span><button class="icon-button" data-action="close-team" aria-label="Close team details">×</button></div><h2 id="team-title"></h2><p id="team-mascot"></p><div class="detail-tabs" aria-label="Team information"><button class="active" data-detail="schedule" aria-pressed="true">Schedule & results</button><button data-detail="roster" aria-pressed="false">Roster</button></div><form id="detail-filter" class="detail-filter"><label>Season / year<input type="number" name="year" min="1869" max="2200" placeholder="All years"></label><label id="venue-filter">Location<select name="location"><option value="">Home & away</option><option>Home</option><option>Away</option></select></label><button class="button primary" type="submit">Apply filters</button></form><div id="team-content" aria-live="polite"></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>

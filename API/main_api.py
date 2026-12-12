@@ -1,4 +1,8 @@
 from fastapi import FastAPI, Body
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+import pymssql
 from get_all_teams_by_conference import get_all_teams_by_conference
 from register_user import register_user
 from authenticate_user import authenticate_user
@@ -18,6 +22,28 @@ from get_team_schedule import get_team_schedule
 
 
 app = FastAPI()
+ui_directory = Path(__file__).resolve().parent.parent / "UI"
+app.mount("/ui", StaticFiles(directory=ui_directory), name="ui")
+
+@app.exception_handler(pymssql.Error)
+async def database_error(request, error):
+    # Keep database internals out of browser messages, while explaining actions
+    # a fan can take when a write conflicts with existing or recently changed data.
+    code = error.args[0] if error.args else None
+    if code in (2601, 2627):
+        message = ("An account with that email already exists. Please sign in."
+                   if request.url.path == "/register_user"
+                   else "That item already exists. Refresh the page and try again.")
+        return JSONResponse(status_code=409, content={"detail": message})
+    if code == 50001:
+        return JSONResponse(status_code=422, content={"detail": "Enter a winning margin of zero or more points."})
+    if code == 50002:
+        return JSONResponse(status_code=409, content={"detail": "Picks have closed or this matchup has changed. Refresh the games and try again."})
+    return JSONResponse(status_code=503, content={"detail": "The football database is temporarily unavailable. Please try again in a moment."})
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(ui_directory / "index.html")
 
 @app.get("/get_all_teams_by_conference")
 def get_teams_by_conference(conference:str = None):
